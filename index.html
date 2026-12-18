@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Niyet Tuvali · AI-native sayfa</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="login" class="login">
+    <form id="login-form" class="card" autocomplete="off">
+      <h1>◻️ Niyet Tuvali</h1>
+      <p class="muted">Boş bir tuvalle başla. Ne görmek istediğini söyle; yapay zekâ bir kutu önersin, sen sakla.</p>
+      <label>Kullanıcı adı <input id="name" data-cy="name" required minlength="3" maxlength="24"></label>
+      <label>PIN <input id="pin" data-cy="pin" type="password" required minlength="4"></label>
+      <button type="submit" data-cy="login">Giriş yap / kaydol</button>
+      <p id="login-err" class="err" role="alert"></p>
+      <p class="muted small">Giriş bu tarayıcıda yerel tutulur; her kullanıcı yalnızca kendi tuvalini görür.</p>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <header class="top">
+      <strong>◻️ Niyet Tuvali</strong>
+      <span id="who" class="muted"></span>
+      <button id="logout" class="ghost">Çıkış</button>
+    </header>
+
+    <div class="wrap">
+      <div id="empty" class="empty" data-cy="empty">
+        <p>Tuval boş.</p>
+        <p class="muted">Aşağıya ne istediğini yaz: <em>"Final sınavıma 15 Ocak 09:00'a geri sayım koy"</em>, <em>"Bugünkü yapılacaklarım: ödev, spor, market"</em>, <em>"Samsun hava durumu"</em></p>
+      </div>
+      <div id="board" class="board" data-cy="board"></div>
+    </div>
+
+    <form id="intent-form" class="intent" autocomplete="off">
+      <input id="intent" data-cy="intent" maxlength="500" placeholder="Ne görmek istiyorsun? (ör. Yarın 9'da toplantıya geri sayım)">
+      <button type="button" id="mic" class="ghost" title="Sesle söyle" hidden>🎙️</button>
+      <button id="send" data-cy="send" type="submit">Kutuya çevir</button>
+      <span id="thinking" class="muted" hidden>düşünüyor…</span>
+    </form>
+  </div>
+
+  <div id="preview" class="modal" hidden data-cy="preview">
+    <div class="card">
+      <div id="pv-title" class="pv-title"></div>
+      <div id="pv-msg" class="muted"></div>
+      <div id="pv-box" class="pv-box"></div>
+      <div class="q"><strong id="pv-q">Saklayayım mı?</strong>
+        <button id="yes" data-cy="yes">Evet</button>
+        <button id="no" class="ghost" data-cy="no">Hayır</button>
+      </div>
+    </div>
+  </div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

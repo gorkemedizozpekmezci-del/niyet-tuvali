@@ -1,0 +1,3 @@
+{
+  "functions": { "api/intent.js": { "includeFiles": "src/**", "maxDuration": 15 } }
+}

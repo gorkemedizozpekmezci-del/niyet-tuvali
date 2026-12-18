@@ -1,0 +1,13 @@
+{
+  "name": "niyet-tuvali",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-native tuval: boş sayfa, kullanıcının niyetiyle kutu kutu şekillenir (YZM301 bonus)",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "eval": "node eval.mjs",
+    "dev": "node dev-server.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

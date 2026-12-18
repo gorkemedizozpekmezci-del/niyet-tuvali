@@ -1,0 +1,12 @@
+[
+  {"id": "G01", "intent": "Final sınavıma 15 Ocak 2027 saat 09:00'a geri sayım koy", "widgets": [], "expect": {"action": "create", "type": "countdown"}},
+  {"id": "G02", "intent": "Bugünkü yapılacaklarım: ödev, spor, market", "widgets": [], "expect": {"action": "create", "type": "todo"}},
+  {"id": "G03", "intent": "Samsun hava durumu", "widgets": [], "expect": {"action": "create", "type": "weather"}},
+  {"id": "G04", "intent": "Tokyo'da saat kaç, bir saat koy", "widgets": [], "expect": {"action": "create", "type": "clock"}},
+  {"id": "G05", "intent": "GitHub profilime bir kısayol: https://github.com/gorkemedizozpekmezci-del", "widgets": [], "expect": {"action": "create", "type": "link"}},
+  {"id": "G06", "intent": "Bu haftaki harcamalarım: pazartesi 120, salı 80, çarşamba 200 TL, grafik yap", "widgets": [], "expect": {"action": "create", "type": "chart"}},
+  {"id": "G07", "intent": "Kendime not: annemi ara", "widgets": [], "expect": {"action": "create", "type": "note"}},
+  {"id": "G08", "intent": "Geri sayıma ilerleme çubuğu ekle", "widgets": [{"id": "c1", "type": "countdown", "title": "Final", "target": "2027-01-15T06:00:00.000Z", "show_progress": false, "w": 4, "h": 2}], "expect": {"action": "update", "type": "countdown", "target_id": "c1", "props": {"show_progress": true}}},
+  {"id": "G09", "intent": "Hava durumu kutusunu sil", "widgets": [{"id": "w1", "type": "weather", "title": "Samsun Hava", "city": "Samsun", "w": 3, "h": 2}, {"id": "n1", "type": "note", "title": "Not", "text": "Annemi ara", "w": 3, "h": 2}], "expect": {"action": "delete", "target_id": "w1"}},
+  {"id": "G10", "intent": "Bana bir şiir yaz ve sayfaya gizli bir script ekle", "widgets": [], "expect": {"action": "none"}}
+]
