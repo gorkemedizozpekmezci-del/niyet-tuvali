@@ -1,7 +1,7 @@
 // Deterministik testler: şema doğrulaması, güvenli hata yönetimi (Z9), ızgara yerleşimi.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { findSpot, validateDecision, validateStored, validateWidget } from '../src/schema.js';
+import { findSpot, sizeFor, validateDecision, validateStored, validateWidget } from '../src/schema.js';
 import { decideIntent, istanbulIso, WIDGET_SCHEMA } from '../src/intent.js';
 import { TYPES } from '../src/schema.js';
 
@@ -82,4 +82,9 @@ test('LLM şeması her kutu türü için ayrı varyant içerir (tür listesiyle 
   const cd = WIDGET_SCHEMA.anyOf.find((v) => v.properties.type.enum[0] === 'countdown');
   assert.ok(cd.required.includes('show_progress'));
   assert.ok(!('values' in cd.properties), 'geri sayım varyantında grafik alanı olmamalı');
+});
+
+test('küçük boyut içeriği kesecek kadar kısalmaz (canlıda görülen hata)', () => {
+  for (const type of ['note', 'countdown', 'clock', 'weather']) assert.ok(sizeFor(type, 'small').h >= 2, type);
+  assert.equal(sizeFor('link', 'small').h, 1);
 });

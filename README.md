@@ -49,7 +49,7 @@ src/schema.js doğrulaması (tür, alanlar, https link, geçerli tarih, eşit et
 
 ```bash
 cp .env.example .env        # GEMINI_API_KEY'i yazın (aistudio.google.com/apikey, ücretsiz)
-npm test                    # 8 deterministik test (harici paket yok, Node 20+)
+npm test                    # 9 deterministik test (harici paket yok, Node 20+)
 npm run dev                 # http://localhost:3100
 ```
 
@@ -59,11 +59,12 @@ npm run dev                 # http://localhost:3100
 
 - **Determinizm:** `temperature: 0`, sabit model (`gemini-3.1-flash-lite`), sabit sistem istemi ve JSON şeması, eval'de sabit "şimdi" (`2026-12-18T14:00`).
 - **Golden set:** [`tests/golden.json`](tests/golden.json), 10 niyet ve beklenen eylem/tür (güncelleme ve silme için hedef kutu, ilerleme çubuğu için `show_progress: true`). Sonuç: **10/10** şema geçerli, **10/10** doğru; ortanca gecikme ~1,2 sn.
-- **Birim testleri:** [`tests/schema.test.js`](tests/schema.test.js), 8 test:
+- **Birim testleri:** [`tests/schema.test.js`](tests/schema.test.js), 9 test:
   - geçerli/geçersiz kutular (serbest HTML, `javascript:` link, bozuk tarih, eşit olmayan grafik dizileri reddedilir)
   - update/delete yalnızca var olan kutuyu hedefleyebilir
   - Z9 hata yolları, ızgara yerleşimi, yenilemede todo işaretlerinin korunması
   - şemanın her tür için ayrı varyant içermesi
+  - küçük boyutun içeriği kesmemesi (canlı testte yakalandı)
 - **Uçtan uca (elle, tarayıcıda) doğrulandı:** giriş/yanlış PIN, boş tuval, 5 kutu, bir "Hayır", ilerleme çubuğu güncellemesi, sürükle (x 0→5) ve boyutlandır (4×2→6×3), onaylı silme, yenileme sonrası kalıcılık, ikinci kullanıcının boş tuvali.
 - **Snapshot testi yapılmadı** (Playwright `toHaveScreenshot`); README'deki ekran görüntüleri headless Edge ile otomatik alındı ama piksel karşılaştırması yok.
 

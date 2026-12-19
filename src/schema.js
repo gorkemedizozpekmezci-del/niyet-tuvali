@@ -14,7 +14,8 @@ const DEFAULT_SIZE = {
 /** Türün varsayılan (medium) boyutu ve küçük/büyük karşılıkları. */
 export function sizeFor(type, size = 'medium') {
   const [dw, dh] = DEFAULT_SIZE[type] ?? [3, 2];
-  if (size === 'small') return { w: Math.max(2, dw - 1), h: Math.max(1, dh - 1) };
+  // Küçük boyut yalnızca link'te 1 satıra iner; diğer türlerde başlık + içerik için en az 2 satır gerekir.
+  if (size === 'small') return { w: Math.max(2, dw - 1), h: Math.max(type === 'link' ? 1 : 2, dh - 1) };
   if (size === 'large') return { w: Math.min(12, dw + 3), h: Math.min(6, dh + 1) };
   return { w: dw, h: dh };
 }
