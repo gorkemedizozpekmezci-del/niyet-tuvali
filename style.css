@@ -47,3 +47,6 @@ input:focus { outline: 2px solid var(--acc); border-color: transparent; }
 .toasts { position: fixed; top: 70px; right: 20px; display: grid; gap: 8px; z-index: 30; }
 .toast { padding: 10px 14px; border-radius: 10px; max-width: 380px; background: var(--card); border: 1px solid var(--line); }
 .toast.err { border-color: var(--err); } .toast.info { border-color: var(--acc); }
+
+.wbody input[type=checkbox] { width: auto; margin: 0 6px 0 0; vertical-align: middle; }
+.intent button { white-space: nowrap; }
