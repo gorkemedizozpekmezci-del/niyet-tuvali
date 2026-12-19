@@ -2,7 +2,7 @@
 
 > YZM301 · Bonus Ödev · Kısım 2 — Boş bir tuvalle başlarsın; ne görmek istediğini yazarsın (ya da söylersin), yapay zekâ bir **kutu** önerir, **"Saklayayım mı?"** diye sorar. Sakladıkların sana özel bir sayfaya dönüşür.
 
-- **Canlı:** _CANLI_LINK_
+- **Canlı:** https://niyet-tuvali-two.vercel.app
 - **Demo videosu (YouTube):** _DEMO_LINK_
 - **Ölçüm:** [eval_report.md](eval_report.md) — 10 niyetlik golden set: şema geçerliliği **%100**, eylem + tür (+ hedef) doğruluğu **%100**
 
