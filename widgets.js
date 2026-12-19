@@ -62,8 +62,9 @@ export function renderBody(w, onChange) {
     case 'countdown': {
       const left = el('div', { class: 'big' });
       const bar = w.show_progress ? el('div', { class: 'bar' }, el('span')) : null;
+      const pctLabel = bar ? el('div', { class: 'muted small', 'data-cy': 'progress' }) : null;
       body.append(left, el('div', { class: 'muted' }, new Date(w.target).toLocaleString('tr-TR', { dateStyle: 'long', timeStyle: 'short' })));
-      if (bar) body.append(bar);
+      if (bar) body.append(bar, pctLabel);
       every(body, 1000, () => {
         const now = Date.now(), end = Date.parse(w.target);
         left.textContent = fmtLeft(end - now);
@@ -71,7 +72,7 @@ export function renderBody(w, onChange) {
           const start = Date.parse(w.start);
           const pct = Math.min(100, Math.max(0, ((now - start) / (end - start)) * 100));
           bar.firstChild.style.width = `${pct.toFixed(1)}%`;
-          bar.title = `%${pct.toFixed(0)} geçti`;
+          bar.title = pctLabel.textContent = `İlerleme: %${pct.toFixed(pct < 10 ? 2 : 0)} geçti`;
         }
       });
       break;
